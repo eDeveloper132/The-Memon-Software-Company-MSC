@@ -9,6 +9,7 @@ node_modules/
 # Build & TypeScript output
 dist/
 build/
+public/js/
 *.tsbuildinfo
 
 # Vercel

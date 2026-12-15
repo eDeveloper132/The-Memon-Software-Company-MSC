@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "rootDir": "./public",
+    "outDir": "./public/js",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "target": "es2022",
+    "lib": ["es2022", "DOM", "DOM.Iterable"],
+    "types": [],
+    "sourceMap": false,
+    "declaration": false,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "skipLibCheck": true
+  },
+  "include": ["public/ts/**/*.ts", "public/components/**/*.ts"],
+  "exclude": ["node_modules", "dist", "public/js"]
+}
