@@ -5,6 +5,7 @@
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "target": "esnext",
+    "typeRoots": ["./node_modules/@types"],
     "types": ["node"],
     "sourceMap": true,
     "declaration": false,
