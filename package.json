@@ -6,7 +6,8 @@
   "scripts": {
     "build:server": "tsc -p tsconfig.json",
     "build:client": "tsc -p tsconfig.client.json",
-    "build": "npm run build:server && npm run build:client",
+    "build:assets": "node -e \"import('node:fs').then((fs)=>{fs.mkdirSync('public/assets/logo',{recursive:true});fs.cpSync('storage/logo','public/assets/logo',{recursive:true});})\"",
+    "build": "npm run build:server && npm run build:client && npm run build:assets",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.client.json --noEmit",
     "start": "node dist/index.js",
     "dev": "npm run build && node dist/index.js"

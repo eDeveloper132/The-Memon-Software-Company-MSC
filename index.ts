@@ -41,13 +41,34 @@ const PUBLIC_DIR = path.join(PROJECT_ROOT, "public");
 const LOGO_DIR = path.join(PROJECT_ROOT, "storage", "logo");
 const INFO_PAGE_PATH = path.join(PUBLIC_DIR, "index.html");
 
+let serverlessDbPromise: Promise<unknown> | null = null;
+
+function ensureServerlessDatabase(): Promise<unknown> {
+  if (!serverlessDbPromise) {
+    serverlessDbPromise = connectDatabase().catch((err) => {
+      serverlessDbPromise = null;
+      throw err;
+    });
+  }
+  return serverlessDbPromise;
+}
+
 export function createApp(): Express {
   const app = express();
 
   // 1. Centralized security baseline (Helmet, CORS, Cookies, Body Limits, Sanitization, API Rate Limit)
   applySecurityMiddlewares(app);
 
-  // 2. Prevent raw TypeScript source files inside public/ from being served directly
+  // 2. Lazily initialize isolated MongoDB connection on Vercel serverless invocations
+  if (process.env.VERCEL) {
+    app.use((_req: Request, _res: Response, next: NextFunction): void => {
+      ensureServerlessDatabase()
+        .then(() => next())
+        .catch(next);
+    });
+  }
+
+  // 3. Prevent raw TypeScript source files inside public/ from being served directly
   app.use((req: Request, res: Response, next: NextFunction): void => {
     if (req.path.endsWith(".ts") || req.path.endsWith(".map")) {
       res.status(404).json({
